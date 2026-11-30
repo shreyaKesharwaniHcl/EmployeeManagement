@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: DESKTOP-J460BC8
+  name: Default
 
 variables:
   buildConfiguration: 'Release'
