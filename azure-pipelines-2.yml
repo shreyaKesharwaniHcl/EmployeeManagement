@@ -8,12 +8,14 @@ variables:
   buildConfiguration: 'Release'
 
 stages:
+
 # STAGE 1 - BUILD
 - stage: Build
   displayName: 'Build Stage'
   jobs:
   - job: BuildJob
     steps:
+
     - task: UseDotNet@2
       inputs:
         packageType: 'sdk'
@@ -25,31 +27,23 @@ stages:
     - script: dotnet build EmployeeAPI.csproj --configuration $(buildConfiguration) --no-restore
       displayName: 'Build'
 
-    - script: dotnet publish EmployeeAPI.csproj -c $(buildConfiguration) -o $(Build.ArtifactStagingDirectory)/published_app
+    - script: dotnet publish EmployeeAPI.csproj -c Release -o $(Build.ArtifactStagingDirectory)
       displayName: 'Publish'
-
-    - task: ArchiveFiles@2
-      displayName: 'Archive published app'
-      inputs:
-        rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/published_app'
-        includeRootFolder: false
-        archiveType: 'zip'
-        archiveFile: '$(Build.ArtifactStagingDirectory)/EmployeeAPI.zip'
-        replaceExistingArchive: true
 
     - task: PublishBuildArtifacts@1
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/EmployeeAPI.zip'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
         ArtifactName: 'drop'
         publishLocation: 'Container'
+
 
 # STAGE 2 - DEPLOY
 - stage: Deploy
   displayName: 'Deploy Stage'
-  dependsOn: Build
   jobs:
   - job: DeployJob
     steps:
+
     - task: DownloadBuildArtifacts@1
       inputs:
         buildType: 'current'
@@ -59,7 +53,7 @@ stages:
 
     - task: AzureWebApp@1
       inputs:
-        azureSubscription: 'EmployeeManagementConnection'
+        azureSubscription: 'EnployeeManagementConnection'
         appType: 'webApp'
         appName: 'ShreyaWebapp'
-        package: '$(System.ArtifactsDirectory)/drop/EmployeeAPI.zip'
+        package: '$(System.ArtifactsDirectory)/drop'
