@@ -53,7 +53,7 @@ stages:
 
     - task: AzureWebApp@1
       inputs:
-        azureSubscription: 'EmployeeManagementConnection'
+        azureSubscription: 'EnployeeManagementConnection'
         appType: 'webApp'
         appName: 'ShreyaWebapp'
         package: '$(System.ArtifactsDirectory)/drop'
