@@ -31,3 +31,7 @@ E:\Shreya\HCL\EmployeeManagement\EmployeeApi\obj\Debug\net10.0\refint\EmployeeAp
 E:\Shreya\HCL\EmployeeManagement\EmployeeApi\obj\Debug\net10.0\EmployeeApi.pdb
 E:\Shreya\HCL\EmployeeManagement\EmployeeApi\obj\Debug\net10.0\EmployeeApi.genruntimeconfig.cache
 E:\Shreya\HCL\EmployeeManagement\EmployeeApi\obj\Debug\net10.0\ref\EmployeeApi.dll
+E:\Shreya\HCL\EmployeeManagement\EmployeeApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+E:\Shreya\HCL\EmployeeManagement\EmployeeApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+E:\Shreya\HCL\EmployeeManagement\EmployeeApi\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+E:\Shreya\HCL\EmployeeManagement\EmployeeApi\obj\Debug\net10.0\EmployeeApi.sourcelink.json
