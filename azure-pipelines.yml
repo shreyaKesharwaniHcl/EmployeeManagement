@@ -15,7 +15,6 @@ stages:
   jobs:
   - job: BuildJob
     steps:
-
     - task: UseDotNet@2
       displayName: 'Install .NET SDK'
       inputs:
@@ -50,7 +49,6 @@ stages:
   jobs:
   - job: DeployJob
     steps:
-
     - task: DownloadBuildArtifacts@1
       inputs:
         buildType: 'current'
